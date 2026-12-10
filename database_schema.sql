@@ -1,0 +1,7 @@
+-- Online shopping schema, SQL Server
+CREATE TABLE Customers (CustomerID INT PRIMARY KEY, FirstName VARCHAR(50) NOT NULL, LastName VARCHAR(50) NOT NULL, Email VARCHAR(255) NOT NULL UNIQUE);
+CREATE TABLE Categories (CategoryID INT PRIMARY KEY, CategoryName VARCHAR(100) NOT NULL UNIQUE);
+CREATE TABLE Products (ProductID INT PRIMARY KEY, CategoryID INT NOT NULL REFERENCES Categories(CategoryID), ProductName VARCHAR(150) NOT NULL, Price DECIMAL(10,2) NOT NULL CHECK (Price >= 0));
+CREATE TABLE Customer_Addresses (AddressID INT PRIMARY KEY, CustomerID INT NOT NULL REFERENCES Customers(CustomerID), AddressLine1 VARCHAR(150) NOT NULL, City VARCHAR(100) NOT NULL, Postcode VARCHAR(20) NOT NULL, UNIQUE(AddressID,CustomerID));
+CREATE TABLE Orders (OrderID INT PRIMARY KEY, CustomerID INT NOT NULL REFERENCES Customers(CustomerID), AddressID INT NOT NULL, OrderDate DATETIME2 NOT NULL, Status VARCHAR(30) NOT NULL, FOREIGN KEY(AddressID,CustomerID) REFERENCES Customer_Addresses(AddressID,CustomerID));
+CREATE TABLE Order_Items (OrderID INT NOT NULL REFERENCES Orders(OrderID), ProductID INT NOT NULL REFERENCES Products(ProductID), Quantity INT NOT NULL CHECK(Quantity > 0), UnitPrice DECIMAL(10,2) NOT NULL CHECK(UnitPrice >= 0), PRIMARY KEY(OrderID,ProductID));
